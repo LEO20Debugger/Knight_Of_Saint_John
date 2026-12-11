@@ -1,15 +1,8 @@
-"use client";
-
 import Link from "next/link";
 import { FOOTER_COLUMNS } from "@/data/navigation";
 import { Brand } from "./Brand";
 
 export function Footer() {
-  const scrollToTop = () => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-  };
-
   return (
     <footer className="site-footer">
       <div className="container">
@@ -45,9 +38,6 @@ export function Footer() {
             &copy; Knights of St. John 2026 &middot; Commandery 1016 &amp; Laux
             881, Magodo, Lagos. All rights reserved.
           </p>
-          <button className="to-top" type="button" onClick={scrollToTop}>
-            Back to top ↑
-          </button>
         </div>
       </div>
     </footer>

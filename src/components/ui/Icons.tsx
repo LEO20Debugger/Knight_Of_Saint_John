@@ -16,6 +16,20 @@ export function PrevArrowIcon() {
   );
 }
 
+export function ArrowUpIcon() {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path
+        d="M8 14V2.5M3.5 7L8 2.5 12.5 7"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function LargeArrowIcon({ className = "go" }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 22 22" fill="none" aria-hidden="true">
