@@ -1,0 +1,57 @@
+/* ==========================================================================
+   Motion System, Split-Text Reveals & Reduced-Motion Support
+   ========================================================================== */
+
+/* Split-text reveal */
+.split-line { display: block; }
+.split-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+.split-word {
+  display: inline-block; transform: translateY(110%);
+  transition: transform 1.1s var(--ease-out);
+  transition-delay: calc(var(--i) * 70ms + var(--base, 200ms));
+}
+.is-loaded .hero .split-word, .split-ready.is-in .split-word { transform: translateY(0); }
+
+/* Reveal mask for media */
+.reveal-mask { clip-path: inset(100% 0 0 0); transition: clip-path 1.3s var(--ease-out); }
+.reveal-mask.is-in { clip-path: inset(0 0 0 0); }
+
+/* Scroll reveal */
+.js [data-reveal] {
+  opacity: 0; transform: translateY(36px);
+  transition: opacity 1s var(--ease-out), transform 1.1s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+.js [data-reveal="fade"] { transform: none; }
+.js [data-reveal="left"] { transform: translateX(-40px); }
+.js [data-reveal="scale"] { transform: scale(.94); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* Page transition */
+.page-curtain {
+  position: fixed; inset: 0; z-index: 300; background: var(--navy-900);
+  pointer-events: none; transform: scaleY(0); transform-origin: bottom;
+}
+.is-leaving .page-curtain { transform: scaleY(1); transition: transform .5s var(--ease-in-out); }
+.js body { animation: pageIn .7s var(--ease-out) both; }
+@keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* Scroll progress */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 150;
+  background: var(--gold-500); transform-origin: left; transform: scaleX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0ms !important;
+  }
+  html { scroll-behavior: auto; }
+  .split-word { transform: none; }
+  .marquee-track { animation: none; }
+  .hero-slide img { transform: none; }
+  .slideshow-dot.is-active span { animation: none; transform: scaleX(1); }
+}

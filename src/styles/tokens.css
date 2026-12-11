@@ -1,0 +1,35 @@
+/* ==========================================================================
+   KSJI · Commandery 1016 & Laux 881 — Design Tokens
+   Design tokens are a DRAFT direction (white, deep red, navy, gold) pending
+   official brand guidance from both units.
+   ========================================================================== */
+
+:root {
+  --navy-900: #0b1428;
+  --navy-800: #101d38;
+  --navy-700: #16264a;
+  --navy-600: #1f3463;
+  --red-700: #8e1b2b;
+  --red-600: #a32236;
+  --gold-500: #b8924a;
+  --gold-400: #cfae6c;
+  --gold-200: #ead9b5;
+  --ivory: #faf8f3;
+  --paper: #f3efe6;
+  --ink: #1a1f2b;
+  --ink-soft: #4a5263;
+  --line: rgba(20, 33, 61, 0.12);
+  --line-light: rgba(255, 255, 255, 0.14);
+
+  --font-serif: "Cormorant Garamond", "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --container: 1240px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --section-y: clamp(80px, 11vw, 150px);
+  --radius: 14px;
+  --header-h: 84px;
+}
