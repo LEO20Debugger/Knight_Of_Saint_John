@@ -11,7 +11,6 @@ import { JoinCtaBand } from "@/components/sections/JoinCtaBand";
 import {
   ArrowIcon,
   LargeArrowIcon,
-  PhotoPlaceholderIcon,
   PillarIcon,
 } from "@/components/ui/Icons";
 
@@ -66,18 +65,19 @@ export default function HomePage() {
 
           <figure style={{ margin: 0 }}>
             <div className="media reveal-mask">
-              <div className="media-placeholder">
-                <div>
-                  <PhotoPlaceholderIcon />
-                  Approved photograph
-                  <br />
-                  Members at Holy Mass
-                </div>
-              </div>
+              <img
+                src="/images/welcome-mass.jpg"
+                alt="Catholic worshippers gathered in prayer during Holy Mass in a sunlit sanctuary"
+                width={864}
+                height={1152}
+                loading="lazy"
+                decoding="async"
+                style={{ objectPosition: "center 35%" }}
+              />
             </div>
             <figcaption className="media-caption">
-              <span className="unit-badge unit-badge--joint">Joint</span> Caption
-              with unit attribution
+              <span className="unit-badge unit-badge--joint">Joint</span> Holy
+              Mass &amp; Catholic fellowship
             </figcaption>
           </figure>
         </div>
@@ -251,7 +251,14 @@ export default function HomePage() {
               return (
                 <article className="card" key={item.title} data-reveal="">
                   <div className={`media${mediaToneClass}`}>
-                    <div className="media-placeholder">{item.placeholder}</div>
+                    <img
+                      src={item.imageSrc}
+                      alt={item.imageAlt}
+                      width={1200}
+                      height={800}
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </div>
                   <div className="card-body">
                     <div className="card-meta">

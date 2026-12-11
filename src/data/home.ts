@@ -104,7 +104,9 @@ export const HOME_ACTIVITIES = [
 export const HOME_NEWS_ITEMS = [
   {
     mediaTone: "red" as const,
-    placeholder: "Event photograph",
+    imageSrc: "/images/news-mass-thanksgiving.jpg",
+    imageAlt:
+      "Catholic church sanctuary prepared for Thanksgiving Mass with brass processional cross, altar candles, crimson-and-gold frontal, and white lilies",
     unitBadgeClass: "unit-badge--1016",
     unitLabel: "Commandery 1016",
     title: "Upcoming public Mass & thanksgiving",
@@ -113,7 +115,9 @@ export const HOME_NEWS_ITEMS = [
   },
   {
     mediaTone: "default" as const,
-    placeholder: "Outreach photograph",
+    imageSrc: "/images/news-outreach.jpg",
+    imageAlt:
+      "Parish volunteers in Lagos sharing care hampers and food provisions with community members in a sunlit church courtyard",
     unitBadgeClass: "unit-badge--881",
     unitLabel: "Laux 881",
     title: "Community outreach report",
@@ -122,7 +126,9 @@ export const HOME_NEWS_ITEMS = [
   },
   {
     mediaTone: "gold" as const,
-    placeholder: "Formation photograph",
+    imageSrc: "/images/news-formation.jpg",
+    imageAlt:
+      "Open Catholic Holy Bible, wooden-and-gold rosary with crucifix, and lit votive candle inside a sunlit chapel",
     unitBadgeClass: "unit-badge--joint",
     unitLabel: "Joint Activity",
     title: "Faith & formation reflection",

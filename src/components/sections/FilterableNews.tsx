@@ -26,9 +26,14 @@ export function FilterableNews() {
           return (
             <article className="card filter-item" key={item.id}>
               <div className={`media${mediaToneClass}`}>
-                <div className="media-placeholder">
-                  <div>Photograph</div>
-                </div>
+                <img
+                  src={item.imageSrc}
+                  alt={item.imageAlt}
+                  width={1200}
+                  height={800}
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
               <div className="card-body">
                 <div className="card-meta">

@@ -47,7 +47,8 @@ export const ACTIVITY_PILLARS = [
     title: "Spiritual Growth & Worship",
     description:
       "Participation in Holy Mass, prayer, retreats, spiritual formation, and other activities that deepen Catholic faith.",
-    placeholder: "Spiritual Growth & Worship photograph",
+    imageSrc: "/images/welcome-mass.jpg",
+    imageAlt: "Catholic congregation gathered in prayer during Holy Mass",
     tone: "default" as const,
     mediaOrder: 0,
   },
@@ -57,7 +58,8 @@ export const ACTIVITY_PILLARS = [
     title: "Charity & Community Outreach",
     description:
       "Support for vulnerable individuals, families in need, and community causes through donations, outreach, and voluntary service.",
-    placeholder: "Charity & Community Outreach photograph",
+    imageSrc: "/images/news-outreach.jpg",
+    imageAlt: "Parish volunteers distributing food hampers and charitable provisions",
     tone: "red" as const,
     mediaOrder: 1,
   },
@@ -67,7 +69,8 @@ export const ACTIVITY_PILLARS = [
     title: "Church & Ceremonial Service",
     description:
       "Participation in approved Church celebrations, public functions, processions, and ceremonial duties in accordance with the Order’s traditions and Church direction.",
-    placeholder: "Church & Ceremonial Service photograph",
+    imageSrc: "/images/slide-1-ceremony.jpg",
+    imageAlt: "Knights of St. John International officers in ceremonial regalia with Ritual book",
     tone: "gold" as const,
     mediaOrder: 0,
   },
@@ -77,7 +80,8 @@ export const ACTIVITY_PILLARS = [
     title: "Brotherhood & Fellowship",
     description:
       "Opportunities for members to strengthen friendships, encourage one another, celebrate milestones, and build a supportive community.",
-    placeholder: "Brotherhood & Fellowship photograph",
+    imageSrc: "/images/news-mass-thanksgiving.jpg",
+    imageAlt: "Catholic sanctuary prepared for solemn Thanksgiving Mass with processional cross and white lilies",
     tone: "default" as const,
     mediaOrder: 1,
   },
@@ -87,7 +91,8 @@ export const ACTIVITY_PILLARS = [
     title: "Family & Community Initiatives",
     description:
       "Appropriate faith, family, and community programmes that nurture Christian values and strengthen relationships.",
-    placeholder: "Family & Community Initiatives photograph",
+    imageSrc: "/images/news-formation.jpg",
+    imageAlt: "Open Holy Bible, rosary, and glowing candle in a quiet Catholic chapel",
     tone: "red" as const,
     mediaOrder: 0,
   },
@@ -99,6 +104,8 @@ export interface ActivityCardItem {
   unitLabel: string;
   badgeClass: string;
   mediaTone: "red" | "default" | "gold";
+  imageSrc: string;
+  imageAlt: string;
   title: string;
   description: string;
 }
@@ -110,6 +117,8 @@ export const RECENT_ACTIVITIES: ActivityCardItem[] = [
     unitLabel: "Commandery 1016",
     badgeClass: "unit-badge--1016",
     mediaTone: "red",
+    imageSrc: "/images/news-outreach.jpg",
+    imageAlt: "Parish charity outreach and food hampers",
     title: "Charity drive",
     description: "Placeholder — replace with an approved activity report.",
   },
@@ -119,6 +128,8 @@ export const RECENT_ACTIVITIES: ActivityCardItem[] = [
     unitLabel: "Laux 881",
     badgeClass: "unit-badge--881",
     mediaTone: "default",
+    imageSrc: "/images/news-formation.jpg",
+    imageAlt: "Open Holy Bible and rosary for parish retreat",
     title: "Parish retreat",
     description: "Placeholder — replace with an approved activity report.",
   },
@@ -128,6 +139,8 @@ export const RECENT_ACTIVITIES: ActivityCardItem[] = [
     unitLabel: "Joint Activity",
     badgeClass: "unit-badge--joint",
     mediaTone: "gold",
+    imageSrc: "/images/slide-1-ceremony.jpg",
+    imageAlt: "Knights of St. John International ceremonial uniform",
     title: "Feast day procession",
     description: "Placeholder — replace with an approved activity report.",
   },
@@ -137,6 +150,8 @@ export const RECENT_ACTIVITIES: ActivityCardItem[] = [
     unitLabel: "Commandery 1016",
     badgeClass: "unit-badge--1016",
     mediaTone: "red",
+    imageSrc: "/images/news-mass-thanksgiving.jpg",
+    imageAlt: "Sanctuary altar and brass processional cross",
     title: "Fellowship evening",
     description: "Placeholder — replace with an approved activity report.",
   },
@@ -146,6 +161,8 @@ export const RECENT_ACTIVITIES: ActivityCardItem[] = [
     unitLabel: "Laux 881",
     badgeClass: "unit-badge--881",
     mediaTone: "default",
+    imageSrc: "/images/news-outreach.jpg",
+    imageAlt: "Community charitable outreach in Lagos",
     title: "Community outreach",
     description: "Placeholder — replace with an approved activity report.",
   },
@@ -155,6 +172,8 @@ export const RECENT_ACTIVITIES: ActivityCardItem[] = [
     unitLabel: "Joint Activity",
     badgeClass: "unit-badge--joint",
     mediaTone: "gold",
+    imageSrc: "/images/welcome-mass.jpg",
+    imageAlt: "Worshippers gathered at Holy Mass",
     title: "Family formation day",
     description: "Placeholder — replace with an approved activity report.",
   },
@@ -208,6 +227,8 @@ export interface NewsArticleItem {
   unitLabel: string;
   badgeClass: string;
   mediaTone: "red" | "default" | "gold";
+  imageSrc: string;
+  imageAlt: string;
   category: string;
   title: string;
   description: string;
@@ -220,6 +241,8 @@ export const NEWS_STORIES: NewsArticleItem[] = [
     unitLabel: "Commandery 1016",
     badgeClass: "unit-badge--1016",
     mediaTone: "red",
+    imageSrc: "/images/slide-1-ceremony.jpg",
+    imageAlt: "Knights of St. John International officers in ceremonial regalia",
     category: "News & Announcements",
     title: "Official update",
     description:
@@ -231,6 +254,8 @@ export const NEWS_STORIES: NewsArticleItem[] = [
     unitLabel: "Laux 881",
     badgeClass: "unit-badge--881",
     mediaTone: "default",
+    imageSrc: "/images/news-mass-thanksgiving.jpg",
+    imageAlt: "Catholic sanctuary altar prepared for public Mass",
     category: "Upcoming Events",
     title: "Public Mass",
     description:
@@ -242,6 +267,8 @@ export const NEWS_STORIES: NewsArticleItem[] = [
     unitLabel: "Joint Activity",
     badgeClass: "unit-badge--joint",
     mediaTone: "gold",
+    imageSrc: "/images/news-outreach.jpg",
+    imageAlt: "Parish volunteers sharing charity hampers in Lagos",
     category: "Community Outreach",
     title: "Outreach report",
     description:
@@ -253,6 +280,8 @@ export const NEWS_STORIES: NewsArticleItem[] = [
     unitLabel: "Joint Activity",
     badgeClass: "unit-badge--joint",
     mediaTone: "gold",
+    imageSrc: "/images/news-formation.jpg",
+    imageAlt: "Open Holy Bible, rosary, and glowing candle in chapel",
     category: "Faith & Formation",
     title: "Reflection",
     description:
@@ -264,6 +293,8 @@ export const NEWS_STORIES: NewsArticleItem[] = [
     unitLabel: "Commandery 1016",
     badgeClass: "unit-badge--1016",
     mediaTone: "red",
+    imageSrc: "/images/welcome-mass.jpg",
+    imageAlt: "Worshippers at Holy Mass in a sunlit Catholic sanctuary",
     category: "Member Achievements",
     title: "Milestone celebration",
     description:
@@ -275,6 +306,8 @@ export const NEWS_STORIES: NewsArticleItem[] = [
     unitLabel: "Laux 881",
     badgeClass: "unit-badge--881",
     mediaTone: "default",
+    imageSrc: "/images/slide-3-heritage.jpg",
+    imageAlt: "Knights of St. John stained-glass church window",
     category: "Upcoming Events",
     title: "Retreat",
     description:

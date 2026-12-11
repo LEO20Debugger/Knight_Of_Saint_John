@@ -44,9 +44,14 @@ export default function ActivitiesPage() {
                   className={`media media--wide${mediaToneClass} reveal-mask`}
                   style={{ order: pillar.mediaOrder }}
                 >
-                  <div className="media-placeholder">
-                    <div>{pillar.placeholder}</div>
-                  </div>
+                  <img
+                    src={pillar.imageSrc}
+                    alt={pillar.imageAlt}
+                    width={1200}
+                    height={800}
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
                 <div>
                   <span className="eyebrow" data-reveal="">
