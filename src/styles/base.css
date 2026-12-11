@@ -34,7 +34,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- Layout ---------- */
 .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
-.section { padding: var(--section-y) 0; position: relative; }
+.section { padding: var(--section-y) 0; position: relative; overflow-x: clip; }
 .section--paper { background: var(--paper); }
 .section--navy { background: var(--navy-800); color: #fff; }
 .section--tight { padding: calc(var(--section-y) * .6) 0; }
