@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NAV_ITEMS, type NavItem } from "@/data/navigation";
@@ -82,9 +82,6 @@ export function Header() {
 
   const handleLinkClick = () => {
     setMenuOpen(false);
-    if (document.activeElement instanceof HTMLElement) {
-      document.activeElement.blur();
-    }
   };
 
   return (
@@ -96,7 +93,7 @@ export function Header() {
       <div className="page-curtain" aria-hidden="true" />
 
       <header
-        className={`site-header${scrolled ? " is-scrolled" : ""}${hidden ? " is-hidden" : ""}`}
+        className={`site-header${scrolled ? " is-scrolled" : ""}${hidden && !menuOpen ? " is-hidden" : ""}${menuOpen ? " is-menu-open" : ""}`}
         id="site-header"
       >
         <div className="container header-inner">
@@ -180,43 +177,65 @@ export function Header() {
         </div>
       </header>
 
-      <div className="mobile-menu" id="mobile-menu" aria-label="Mobile">
-        {NAV_ITEMS.map((item, idx) => (
-          <div
-            key={item.label}
-            className="mobile-group"
-            style={{ transitionDelay: `${200 + idx * 60}ms` } as CSSProperties}
-          >
-            {item.children ? (
-              <>
-                <h4>{item.label}</h4>
-                {item.children.map((child) => (
-                  <Link
-                    key={child.href}
-                    href={child.href}
-                    aria-current={isPathActive(child.href) ? "page" : undefined}
-                    onClick={handleLinkClick}
-                  >
-                    {child.label}
-                  </Link>
-                ))}
-              </>
-            ) : item.href ? (
-              <Link
-                href={item.href}
-                aria-current={isPathActive(item.href) ? "page" : undefined}
-                onClick={handleLinkClick}
-              >
-                {item.label}
-              </Link>
-            ) : null}
+      <nav
+        className={`mobile-menu${menuOpen ? " is-open" : ""}`}
+        id="mobile-menu"
+        aria-label="Mobile navigation"
+        aria-hidden={!menuOpen}
+      >
+        <div className="container mobile-menu-inner">
+          {NAV_ITEMS.map((item) => (
+            <div key={item.label} className="mobile-group">
+              {item.children ? (
+                <>
+                  <h4>{item.label}</h4>
+                  <ul className="mobile-links">
+                    {item.children.map((child) => (
+                      <li key={child.href}>
+                        <Link
+                          href={child.href}
+                          tabIndex={menuOpen ? 0 : -1}
+                          aria-current={isPathActive(child.href) ? "page" : undefined}
+                          onClick={handleLinkClick}
+                        >
+                          <span>{child.label}</span>
+                          <ArrowIcon />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : item.href ? (
+                <ul className="mobile-links">
+                  <li>
+                    <Link
+                      href={item.href}
+                      tabIndex={menuOpen ? 0 : -1}
+                      aria-current={isPathActive(item.href) ? "page" : undefined}
+                      onClick={handleLinkClick}
+                    >
+                      <span>{item.label}</span>
+                      <ArrowIcon />
+                    </Link>
+                  </li>
+                </ul>
+              ) : null}
+            </div>
+          ))}
+
+          <div className="mobile-menu-cta">
+            <Link
+              className="btn btn--gold"
+              href="/join"
+              tabIndex={menuOpen ? 0 : -1}
+              onClick={handleLinkClick}
+            >
+              Express Interest
+              <ArrowIcon />
+            </Link>
           </div>
-        ))}
-        <Link className="btn btn--gold" href="/join" onClick={handleLinkClick}>
-          Express Interest
-          <ArrowIcon />
-        </Link>
-      </div>
+        </div>
+      </nav>
     </>
   );
 }
