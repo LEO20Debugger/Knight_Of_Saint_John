@@ -13,8 +13,8 @@
 .is-loaded .hero .split-word, .split-ready.is-in .split-word { transform: translateY(0); }
 
 /* Reveal mask for media */
-.reveal-mask { clip-path: inset(100% 0 0 0); transition: clip-path 1.3s var(--ease-out); }
-.reveal-mask.is-in { clip-path: inset(0 0 0 0); }
+.js .reveal-mask { clip-path: inset(100% 0 0 0); transition: clip-path 1.1s var(--ease-out); }
+.js .reveal-mask.is-in { clip-path: inset(0 0 0 0); }
 
 /* Scroll reveal */
 .js [data-reveal] {

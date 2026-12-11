@@ -29,7 +29,7 @@
 
   --container: 1240px;
   --gutter: clamp(16px, 4vw, 48px);
-  --section-y: clamp(48px, 9vw, 132px);
+  --section-y: clamp(40px, 8vw, 128px);
   --radius: 14px;
   --header-h: 84px;
 }

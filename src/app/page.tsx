@@ -240,7 +240,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-3" data-stagger="120">
+          <div className="grid grid-3 news-strip" data-stagger="120">
             {HOME_NEWS_ITEMS.map((item) => {
               const mediaToneClass =
                 item.mediaTone === "red"

@@ -52,8 +52,9 @@ ul { margin: 0; padding: 0; list-style: none; }
   .sticky { position: static; }
 }
 @media (max-width: 640px) {
-  body { font-size: 15.5px; line-height: 1.65; }
+  body { font-size: 15.5px; line-height: 1.62; }
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .split { gap: 22px; }
 }
 
 /* ---------- Typography ---------- */
@@ -63,7 +64,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   color: var(--red-600); margin-bottom: clamp(14px, 2vw, 22px);
 }
 .eyebrow::before { content: ""; width: 24px; height: 1px; background: currentColor; }
-.section--navy .eyebrow, .page-hero .eyebrow, .hero .eyebrow { color: var(--gold-400); }
+.section--navy .eyebrow, .page-hero .eyebrow, .hero .eyebrow, .cta-band .eyebrow { color: var(--gold-400); }
 .display {
   font-family: var(--font-serif); font-weight: 500;
   font-size: clamp(36px, 7.2vw, 98px); letter-spacing: -.015em; line-height: 1;
@@ -83,6 +84,11 @@ ul { margin: 0; padding: 0; list-style: none; }
   display: flex; justify-content: space-between; align-items: flex-end; gap: 18px 30px; max-width: none; flex-wrap: wrap;
 }
 .section-head .lead { margin-top: clamp(14px, 2vw, 22px); }
+@media (max-width: 640px) {
+  .section-head { margin-bottom: 22px; }
+  .section-head .lead { margin-top: 10px; }
+  .eyebrow { margin-bottom: 10px; }
+}
 .rule { height: 1px; background: var(--line); border: 0; margin: 0; }
 
 /* ---------- Prose ---------- */

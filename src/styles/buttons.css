@@ -40,7 +40,7 @@
   display: inline-flex; align-items: center; gap: 10px;
   font-weight: 600; font-size: 15px; color: var(--red-600);
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
-  padding-bottom: 3px; transition: background-size .5s var(--ease-out);
+  padding: 6px 0 4px; transition: background-size .5s var(--ease-out);
 }
 .link-arrow:hover { background-size: 100% 1px; }
 .link-arrow .arrow { width: 14px; height: 14px; transition: transform .5s var(--ease-out); }

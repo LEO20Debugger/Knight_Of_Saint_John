@@ -87,12 +87,12 @@
   .brand-mark, .is-scrolled .brand-mark { width: 40px; height: 40px; }
   .brand-text strong { font-size: 16.5px; }
   .brand-text span { font-size: 9.5px; letter-spacing: .12em; }
-  .menu-toggle { width: 40px; height: 40px; }
-  .menu-toggle span { left: 10px; right: 10px; }
-  .menu-toggle span:nth-child(1) { top: 15px; }
-  .menu-toggle span:nth-child(2) { top: 23px; }
+  .menu-toggle { width: 44px; height: 44px; }
+  .menu-toggle span { left: 12px; right: 12px; }
+  .menu-toggle span:nth-child(1) { top: 17px; }
+  .menu-toggle span:nth-child(2) { top: 25px; }
   .menu-open .menu-toggle span:nth-child(1),
-  .menu-open .menu-toggle span:nth-child(2) { top: 19px; }
+  .menu-open .menu-toggle span:nth-child(2) { top: 21px; }
 }
 
 /* Mobile menu */

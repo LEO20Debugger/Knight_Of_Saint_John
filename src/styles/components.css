@@ -31,7 +31,7 @@
 .media--gold { background: linear-gradient(135deg, #8a6a2c, var(--navy-800)); }
 .media-caption { margin-top: 12px; font-size: 13px; color: var(--ink-soft); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 @media (max-width: 760px) {
-  .split .media { aspect-ratio: 16 / 10; }
+  .split .media { aspect-ratio: 16 / 9; }
 }
 
 /* Pillar cards */
@@ -89,11 +89,13 @@
 .unit-panel:hover .unit-more i { background: var(--gold-500); border-color: var(--gold-500); color: var(--navy-900); transform: rotate(-45deg); }
 .unit-panel .unit-more svg { width: 16px; height: 16px; }
 @media (max-width: 640px) {
-  .unit-panel { min-height: 280px; padding: 24px 20px; border-radius: 16px; }
-  .unit-panel .unit-number { font-size: 92px; top: 14px; right: 16px; }
-  .unit-panel p { margin-top: 12px; font-size: 14.5px; }
-  .unit-panel .unit-more { margin-top: 20px; font-size: 14px; }
-  .unit-panel .unit-more i { width: 40px; height: 40px; }
+  .units { gap: 14px; }
+  .unit-panel { min-height: 215px; padding: 22px 20px; border-radius: 16px; }
+  .unit-panel .unit-number { font-size: 80px; top: 12px; right: 14px; }
+  .unit-panel .eyebrow { margin-bottom: 10px; }
+  .unit-panel p { margin-top: 10px; font-size: 14px; line-height: 1.55; }
+  .unit-panel .unit-more { margin-top: 16px; font-size: 13.5px; }
+  .unit-panel .unit-more i { width: 36px; height: 36px; }
 }
 
 /* Activity list */
@@ -116,10 +118,10 @@
 .activity-row .go { width: 22px; height: 22px; transition: transform .6s var(--ease-out); color: var(--gold-500); }
 .activity-row:hover .go { transform: rotate(-45deg); }
 @media (max-width: 860px) {
-  .activity-row { grid-template-columns: 36px 1fr; gap: 6px 14px; padding: 20px 0; }
-  .activity-row:hover { padding-left: 14px; padding-right: 14px; }
-  .activity-row h3 { font-size: 21px; }
-  .activity-row p { grid-column: 2; font-size: 14.5px; }
+  .activity-row { grid-template-columns: 32px 1fr; gap: 4px 12px; padding: 14px 0; }
+  .activity-row:hover { padding-left: 12px; padding-right: 12px; }
+  .activity-row h3 { font-size: 20px; }
+  .activity-row p { grid-column: 2; font-size: 14px; line-height: 1.5; }
   .activity-row .go { display: none; }
 }
 
@@ -155,13 +157,15 @@
   margin: 24px 0 30px; font-family: var(--font-serif); font-style: italic;
   font-size: clamp(21px, 1.9vw, 25px); line-height: 1.4; color: var(--gold-200);
 }
-.patron-quote cite { font-style: normal; font-size: .85em; color: rgba(255, 255, 255, .68); margin-left: 4px; }
+.patron-quote cite { font-style: normal; font-size: .85em; color: rgba(255, 255, 255, .68); margin-left: 4px; white-space: nowrap; }
 @media (max-width: 760px) {
-  .patron-layout { grid-template-columns: 1fr; gap: 26px; }
-  .patron-media { width: 164px; margin: 0 auto; }
-  .patron-rule { margin: 10px 0 18px; }
-  .patron-name { margin-bottom: 14px; }
-  .patron-quote { margin: 18px 0 22px; }
+  .patron-layout { grid-template-columns: 1fr; gap: 20px; }
+  .patron-media { width: 136px; margin: 0 auto; }
+  .patron-kicker { font-size: 18px; }
+  .patron-rule { margin: 8px 0 14px; }
+  .patron-name { font-size: 22px; margin-bottom: 10px; }
+  .patron-text { font-size: 15px; line-height: 1.6; }
+  .patron-quote { margin: 14px 0 18px; font-size: 19px; }
 }
 
 /* News & activity cards */
@@ -178,6 +182,25 @@
 .card h3 { font-family: var(--font-serif); font-size: clamp(22px, 2vw, 26px); line-height: 1.15; }
 .card p { color: var(--ink-soft); font-size: 14.5px; }
 .card .link-arrow { margin-top: auto; padding-top: 8px; align-self: flex-start; }
+@media (max-width: 640px) {
+  .news-strip {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    gap: 14px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: var(--gutter);
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 4px var(--gutter) 16px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .news-strip::-webkit-scrollbar { display: none; }
+  .news-strip > * { scroll-snap-align: start; }
+  .news-strip .card .media { aspect-ratio: 16 / 10; }
+}
 
 /* Filter chips */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: clamp(26px, 4vw, 44px); }
