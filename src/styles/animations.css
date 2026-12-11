@@ -53,5 +53,4 @@
   .split-word { transform: none; }
   .marquee-track { animation: none; }
   .hero-slide img { transform: none; }
-  .slideshow-dot.is-active span { animation: none; transform: scaleX(1); }
 }

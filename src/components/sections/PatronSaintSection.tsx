@@ -1,18 +1,22 @@
 import Link from "next/link";
 import { ArrowIcon } from "@/components/ui/Icons";
 
+interface PatronLink {
+  href: string;
+  label: string;
+  external?: boolean;
+}
+
 interface PatronSaintSectionProps {
   id?: string;
   titleId: string;
-  ctaHref: string;
-  ctaLabel: string;
+  links: PatronLink[];
 }
 
 export function PatronSaintSection({
   id,
   titleId,
-  ctaHref,
-  ctaLabel,
+  links,
 }: PatronSaintSectionProps) {
   return (
     <section
@@ -48,9 +52,25 @@ export function PatronSaintSection({
               &ldquo;He must increase; I must decrease.&rdquo;{" "}
               <cite>&mdash; John 3:30</cite>
             </blockquote>
-            <Link className="link-arrow" href={ctaHref}>
-              {ctaLabel} <ArrowIcon />
-            </Link>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "18px 32px", alignItems: "center" }}>
+              {links.map((item) =>
+                item.external ? (
+                  <a
+                    key={item.href}
+                    className="link-arrow"
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {item.label} <ArrowIcon />
+                  </a>
+                ) : (
+                  <Link key={item.href} className="link-arrow" href={item.href}>
+                    {item.label} <ArrowIcon />
+                  </Link>
+                )
+              )}
+            </div>
           </div>
         </div>
       </div>

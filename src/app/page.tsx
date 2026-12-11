@@ -214,8 +214,13 @@ export default function HomePage() {
       {/* PATRON SAINT */}
       <PatronSaintSection
         titleId="patron-title"
-        ctaHref="/the-order#patron"
-        ctaLabel="Learn more about St. John the Baptist"
+        links={[
+          {
+            href: "https://www.newadvent.org/cathen/08486b.htm",
+            label: "Learn more about St. John the Baptist",
+            external: true,
+          },
+        ]}
       />
 
       {/* NEWS */}

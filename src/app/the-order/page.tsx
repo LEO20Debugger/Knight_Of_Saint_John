@@ -57,8 +57,17 @@ export default function TheOrderPage() {
       <PatronSaintSection
         id="patron"
         titleId="order-patron-title"
-        ctaHref="/mission-values"
-        ctaLabel="Explore Our Mission & Values"
+        links={[
+          {
+            href: "https://www.newadvent.org/cathen/08486b.htm",
+            label: "Learn more about St. John the Baptist",
+            external: true,
+          },
+          {
+            href: "/mission-values",
+            label: "Our Mission & Values",
+          },
+        ]}
       />
     </>
   );
