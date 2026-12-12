@@ -32,7 +32,7 @@
 .is-scrolled .brand-mark img { filter: drop-shadow(0 2px 5px rgba(11, 20, 40, .16)); }
 .brand-text { line-height: 1.15; }
 .brand-text strong { display: block; font-family: var(--font-serif); font-size: 19px; font-weight: 600; letter-spacing: .01em; white-space: nowrap; }
-.brand-text span { display: block; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; opacity: .7; white-space: nowrap; }
+.brand-text span { display: block; margin-top: 3px; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; opacity: .7; white-space: nowrap; }
 
 .nav { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; flex-shrink: 0; }
 .nav-item { position: relative; flex-shrink: 0; }
@@ -63,6 +63,7 @@
 .dropdown a:hover, .dropdown a[aria-current="page"] { background: var(--paper); padding-left: 20px; }
 .dropdown a strong { display: block; font-size: 14.5px; font-weight: 600; color: var(--navy-800); }
 .dropdown a span { display: block; font-size: 12.5px; color: var(--ink-soft); line-height: 1.4; }
+.dropdown li.dropdown-divider { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
 
 .header-cta { padding: 12px 22px; font-size: 14px; white-space: nowrap; flex-shrink: 0; }
 .menu-toggle {

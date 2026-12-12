@@ -149,7 +149,10 @@ export function Header() {
                     </button>
                     <ul className="dropdown">
                       {item.children?.map((child) => (
-                        <li key={child.href}>
+                        <li
+                          key={child.href}
+                          className={child.divider ? "dropdown-divider" : undefined}
+                        >
                           <Link
                             href={child.href}
                             aria-current={isPathActive(child.href) ? "page" : undefined}

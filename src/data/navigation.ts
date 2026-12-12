@@ -2,6 +2,7 @@ export interface NavChild {
   label: string;
   href: string;
   note: string;
+  divider?: boolean;
 }
 
 export interface NavItem {
@@ -21,10 +22,16 @@ export const NAV_ITEMS: NavItem[] = [
     ],
   },
   {
-    label: "Our Units",
+    label: "Members",
     children: [
       { label: "Commandery 1016", href: "/commandery-1016", note: "Magodo, Lagos" },
       { label: "Laux 881", href: "/laux-881", note: "Profile & pathway" },
+      {
+        label: "Member Login",
+        href: "/login",
+        note: "Sign in to the members area",
+        divider: true,
+      },
     ],
   },
   {
