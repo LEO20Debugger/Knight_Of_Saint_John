@@ -4,7 +4,6 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowIcon, CheckIcon } from "@/components/ui/Icons";
-import { PendingNote } from "@/components/ui/PendingNote";
 
 type UnitChoice = "" | "1016" | "881" | "guide";
 
@@ -122,6 +121,14 @@ export function ExpressInterestForm() {
                   required
                 />
                 <label htmlFor="u1016">
+                  <img
+                    className="unit-choice-emblem"
+                    src="/images/logo.webp"
+                    alt=""
+                    width={36}
+                    height={36}
+                    decoding="async"
+                  />
                   <strong>Commandery 1016</strong>
                   <span>Enquiries about the Commandery and its membership pathway</span>
                 </label>
@@ -139,6 +146,14 @@ export function ExpressInterestForm() {
                   }}
                 />
                 <label htmlFor="u881">
+                  <img
+                    className="unit-choice-emblem"
+                    src="/images/laux-logo.webp"
+                    alt=""
+                    width={36}
+                    height={36}
+                    decoding="async"
+                  />
                   <strong>Laux 881</strong>
                   <span>Enquiries about Laux 881 and its membership pathway</span>
                 </label>
@@ -163,22 +178,6 @@ export function ExpressInterestForm() {
             </div>
           </fieldset>
           <p className="error">Please choose a unit.</p>
-        </div>
-
-        {/* Unit-specific fields: fill in once each unit confirms its approved eligibility fields */}
-        <div className={`full unit-specific${unit === "1016" ? " is-shown" : ""}`}>
-          <div>
-            <PendingNote title="Commandery 1016:" reveal={false}>
-              unit-specific guidance and eligibility fields appear here once approved.
-            </PendingNote>
-          </div>
-        </div>
-        <div className={`full unit-specific${unit === "881" ? " is-shown" : ""}`}>
-          <div>
-            <PendingNote title="Laux 881:" reveal={false}>
-              unit-specific guidance and eligibility fields appear here once approved.
-            </PendingNote>
-          </div>
         </div>
 
         <div className={`field${errors.firstName ? " has-error" : ""}`}>

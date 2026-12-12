@@ -31,9 +31,22 @@ export default function ContactPage() {
           <div className="grid grid-3" data-stagger="120">
             {CONTACT_CARDS.map((card) => (
               <article className="contact-card" key={card.title} data-reveal="">
-                <span className={`unit-badge ${card.badgeClass}`}>
-                  {card.badgeLabel}
-                </span>
+                <div className="contact-card-head">
+                  <span className={`unit-badge ${card.badgeClass}`}>
+                    {card.badgeLabel}
+                  </span>
+                  {card.emblemSrc && (
+                    <img
+                      className="contact-card-emblem"
+                      src={card.emblemSrc}
+                      alt={card.emblemAlt}
+                      width={40}
+                      height={40}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
+                </div>
                 <h3 className="h3">{card.title}</h3>
                 <dl>
                   <div>

@@ -15,6 +15,7 @@ export function HeroSlideshow() {
   const [hiddenPaused, setHiddenPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
+  const heroRef = useRef<HTMLElement>(null);
   const heroBgRef = useRef<HTMLDivElement>(null);
   const dotsRef = useRef<HTMLDivElement>(null);
   const touchXRef = useRef(0);
@@ -33,29 +34,53 @@ export function HeroSlideshow() {
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, []);
 
-  // Subtle hero background parallax
+  // Subtle desktop-only hero parallax (skipped on mobile/touch for smooth scrolling)
   useEffect(() => {
     let ticking = false;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const coarseOrCompact = window.matchMedia("(max-width: 1024px), (pointer: coarse)");
     if (reduce) return;
 
     const update = () => {
-      const y = window.scrollY;
-      if (heroBgRef.current && y < window.innerHeight * 1.2) {
-        heroBgRef.current.style.transform = `translate3d(0,${y * 0.3}px,0)`;
+      if (heroBgRef.current) {
+        if (coarseOrCompact.matches) {
+          heroBgRef.current.style.transform = "";
+        } else {
+          const y = window.scrollY;
+          const heroH = heroRef.current?.offsetHeight || window.innerHeight;
+          const offset = Math.min(Math.max(0, y) * 0.2, heroH * 0.11);
+          heroBgRef.current.style.transform = offset > 0 ? `translate3d(0,${offset}px,0)` : "";
+        }
       }
       ticking = false;
     };
 
-    const onScroll = () => {
+    const onScrollOrResize = () => {
       if (!ticking) {
         requestAnimationFrame(update);
         ticking = true;
       }
     };
 
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize, { passive: true });
+    update();
+    return () => {
+      window.removeEventListener("scroll", onScrollOrResize);
+      window.removeEventListener("resize", onScrollOrResize);
+    };
+  }, []);
+
+  // Quietly warm secondary hero slides after initial paint so Slide 1 gets full priority
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      HERO_SLIDES.slice(1).forEach((slide) => {
+        const pre = new window.Image();
+        pre.decoding = "async";
+        pre.src = slide.src;
+      });
+    }, 1200);
+    return () => window.clearTimeout(timer);
   }, []);
 
   const goTo = useCallback((next: number) => {
@@ -100,6 +125,7 @@ export function HeroSlideshow() {
 
   return (
     <section
+      ref={heroRef}
       className={`hero${isPaused ? " is-paused" : ""}`}
       aria-labelledby="hero-title"
       aria-roledescription="carousel"
@@ -136,7 +162,11 @@ export function HeroSlideshow() {
                 <img
                   src={slide.src}
                   alt={slide.alt}
+                  width={1600}
+                  height={1067}
                   style={{ objectPosition: slide.objectPosition }}
+                  loading={idx === 0 ? "eager" : "lazy"}
+                  fetchPriority={idx === 0 ? "high" : "low"}
                   decoding="async"
                 />
               </div>
@@ -144,7 +174,6 @@ export function HeroSlideshow() {
           })}
         </div>
       </div>
-      <div className="hero-grain" aria-hidden="true" />
 
       <div className="container hero-content">
         <div className="hero-panel">
@@ -159,7 +188,7 @@ export function HeroSlideshow() {
 
           <SplitHeading
             id="hero-title"
-            delay={250}
+            delay={140}
             lines={[
               [{ text: "Faith." }, { text: "Brotherhood.", italic: true }],
               [{ text: "Charity." }, { text: "Service.", italic: true }],
@@ -169,7 +198,7 @@ export function HeroSlideshow() {
           <div
             className="hero-foot"
             data-reveal=""
-            style={{ "--d": "850ms" } as CSSProperties}
+            style={{ "--d": "420ms" } as CSSProperties}
           >
             <div className="btn-row">
               <Link className="btn btn--light btn--ghost" href="/commandery-1016">

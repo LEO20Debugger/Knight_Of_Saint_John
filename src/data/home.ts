@@ -8,14 +8,14 @@ export interface HeroSlide {
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
-    src: "/images/slide-1-ceremony.jpg",
+    src: "/images/slide-1-ceremony.webp",
     alt: "Knights of St. John International officers in ceremonial dress uniform holding the Order's Ritual book",
     objectPosition: "center 35%",
     label: "Ceremonial Tradition · Dress Regalia & Ritual",
     ariaLabel: "Slide 1: Ceremonial Tradition",
   },
   {
-    src: "/images/slide-3-heritage.jpg",
+    src: "/images/slide-3-heritage.webp",
     alt: "Stained-glass church window depicting the Knights of St. John Maltese Cross and crossed swords emblem",
     objectPosition: "center 42%",
     label: "Catholic Heritage · Knights of St. John Stained Glass",
@@ -104,18 +104,18 @@ export const HOME_ACTIVITIES = [
 export const HOME_NEWS_ITEMS = [
   {
     mediaTone: "red" as const,
-    imageSrc: "/images/news-mass-thanksgiving.jpg",
+    imageSrc: "/images/news-mass-thanksgiving.webp",
     imageAlt:
       "Catholic church sanctuary prepared for Thanksgiving Mass with brass processional cross, altar candles, crimson-and-gold frontal, and white lilies",
     unitBadgeClass: "unit-badge--1016",
     unitLabel: "Commandery 1016",
-    title: "Upcoming public Mass & thanksgiving",
+    title: "Upcoming Mass & thanksgiving",
     description:
       "Placeholder for an approved event — title, date, short introduction and unit attribution.",
   },
   {
     mediaTone: "default" as const,
-    imageSrc: "/images/news-outreach.jpg",
+    imageSrc: "/images/news-outreach.webp",
     imageAlt:
       "Parish volunteers in Lagos sharing care hampers and food provisions with community members in a sunlit church courtyard",
     unitBadgeClass: "unit-badge--881",
@@ -126,7 +126,7 @@ export const HOME_NEWS_ITEMS = [
   },
   {
     mediaTone: "gold" as const,
-    imageSrc: "/images/news-formation.jpg",
+    imageSrc: "/images/news-formation.webp",
     imageAlt:
       "Open Catholic Holy Bible, wooden-and-gold rosary with crucifix, and lit votive candle inside a sunlit chapel",
     unitBadgeClass: "unit-badge--joint",

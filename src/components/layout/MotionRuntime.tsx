@@ -15,31 +15,43 @@ export function MotionRuntime() {
     const safetyTimer = window.setTimeout(markLoaded, 1200);
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+    const mobileMq = window.matchMedia("(max-width: 768px)");
 
     // Apply stagger delays (reactive per-item timing on mobile so stacked cards don't lag)
-    const staggerGroups = document.querySelectorAll<HTMLElement>("[data-stagger]");
-    staggerGroups.forEach((group) => {
-      const step = parseInt(group.getAttribute("data-stagger") || "90", 10) || 90;
-      const items = group.querySelectorAll<HTMLElement>("[data-reveal]");
-      const horizontalMobile = isMobile && group.classList.contains("news-strip");
-      items.forEach((el, i) => {
-        if (isMobile && !horizontalMobile) {
-          el.style.setProperty("--d", "0ms");
-        } else {
-          el.style.setProperty("--d", `${i * (horizontalMobile ? 75 : step)}ms`);
-        }
+    const staggerGroups = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-stagger]")
+    );
+    const applyStagger = () => {
+      const isMobile = mobileMq.matches;
+      staggerGroups.forEach((group) => {
+        const rawStep = parseInt(group.getAttribute("data-stagger") || "70", 10) || 70;
+        const step = Math.min(rawStep, 75);
+        const items = group.querySelectorAll<HTMLElement>("[data-reveal]");
+        const horizontalMobile = isMobile && group.classList.contains("news-strip");
+        items.forEach((el, i) => {
+          if (isMobile && !horizontalMobile) {
+            el.style.setProperty("--d", "0ms");
+          } else {
+            el.style.setProperty("--d", `${Math.min(i, 4) * (horizontalMobile ? 55 : step)}ms`);
+          }
+        });
       });
-    });
+    };
+    applyStagger();
 
-    // Reveal on scroll
+    // Reveal on scroll (via IntersectionObserver — zero per-scroll DOM layout reads) and on zoom/resize
     const revealables = Array.from(
       document.querySelectorAll<HTMLElement>(
         "[data-reveal], .reveal-mask, .media, .step, .split-ready:not(.hero .split-ready)"
       )
     );
 
+    let io: IntersectionObserver | null = null;
+    let resizeRafId: number | null = null;
+    let bottomRafId: number | null = null;
+
     const revealEl = (el: HTMLElement) => {
+      if (el.classList.contains("is-in")) return;
       el.classList.add("is-in");
       io?.unobserve(el);
       const strip = el.closest(".news-strip");
@@ -51,15 +63,42 @@ export function MotionRuntime() {
       }
     };
 
-    let io: IntersectionObserver | null = null;
-    const onScrollGuard = () => {
-      const nearBottom =
-        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 100;
-      if (nearBottom) {
-        revealables.forEach((el) => {
-          if (!el.classList.contains("is-in")) revealEl(el);
-        });
-      }
+    const revealVisible = () => {
+      const vh = window.innerHeight;
+      const nearBottom = vh + window.scrollY >= document.documentElement.scrollHeight - 100;
+      revealables.forEach((el) => {
+        if (el.classList.contains("is-in")) return;
+        if (nearBottom) {
+          revealEl(el);
+          return;
+        }
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh * 0.98) {
+          revealEl(el);
+        }
+      });
+    };
+
+    // Lightweight scroll-end guard (no per-element getBoundingClientRect while scrolling)
+    const onScrollBottomGuard = () => {
+      if (bottomRafId !== null) return;
+      bottomRafId = requestAnimationFrame(() => {
+        bottomRafId = null;
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 100) {
+          revealables.forEach((el) => {
+            if (!el.classList.contains("is-in")) revealEl(el);
+          });
+        }
+      });
+    };
+
+    const onResize = () => {
+      if (resizeRafId !== null) return;
+      resizeRafId = requestAnimationFrame(() => {
+        resizeRafId = null;
+        applyStagger();
+        revealVisible();
+      });
     };
 
     if ("IntersectionObserver" in window && !reduce) {
@@ -72,30 +111,37 @@ export function MotionRuntime() {
           });
         },
         {
-          rootMargin: isMobile ? "0px 0px -10% 0px" : "0px 0px -6% 0px",
-          threshold: isMobile ? 0.08 : 0.04,
+          rootMargin: "0px 0px 60px 0px",
+          threshold: 0.01,
         }
       );
 
-      // Immediately reveal anything already visible or scrolled past
+      // Immediately reveal anything already visible or scrolled past, observe the rest
+      const vh = window.innerHeight;
       revealables.forEach((el) => {
         const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.92) {
-          el.classList.add("is-in");
+        if (rect.top < vh * 0.98) {
+          revealEl(el);
         } else {
           io?.observe(el);
         }
       });
 
-      window.addEventListener("scroll", onScrollGuard, { passive: true });
+      window.addEventListener("scroll", onScrollBottomGuard, { passive: true });
+      window.addEventListener("resize", onResize, { passive: true });
+      window.visualViewport?.addEventListener("resize", onResize, { passive: true });
     } else {
       revealables.forEach((el) => el.classList.add("is-in"));
     }
 
     return () => {
       cancelAnimationFrame(rafId);
+      if (resizeRafId !== null) cancelAnimationFrame(resizeRafId);
+      if (bottomRafId !== null) cancelAnimationFrame(bottomRafId);
       window.clearTimeout(safetyTimer);
-      window.removeEventListener("scroll", onScrollGuard);
+      window.removeEventListener("scroll", onScrollBottomGuard);
+      window.removeEventListener("resize", onResize);
+      window.visualViewport?.removeEventListener("resize", onResize);
       io?.disconnect();
     };
   }, [pathname]);

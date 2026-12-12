@@ -39,3 +39,8 @@
     --header-h: 68px;
   }
 }
+@media (max-height: 560px) {
+  :root {
+    --header-h: 64px;
+  }
+}

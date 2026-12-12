@@ -32,13 +32,22 @@ export function Header() {
     }
   }, [pathname]);
 
-  // Escape closes mobile menu
+  // Escape or crossing back to desktop width closes mobile menu
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMenuOpen(false);
     };
+    const desktopMq = window.matchMedia("(min-width: 1101px)");
+    const onDesktopChange = (e: MediaQueryListEvent) => {
+      if (e.matches) setMenuOpen(false);
+    };
+
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    desktopMq.addEventListener("change", onDesktopChange);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      desktopMq.removeEventListener("change", onDesktopChange);
+    };
   }, []);
 
   // Scroll behavior: solid header, hide on scroll down, update scroll progress bar
@@ -68,8 +77,12 @@ export function Header() {
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
     updateScroll();
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, [pathname]);
 
   const isPathActive = (href: string) =>

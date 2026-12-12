@@ -6,6 +6,8 @@ interface PageHeroProps {
   headingLines: HeadingSegment[][];
   lead: string;
   variant?: "default" | "red";
+  emblemSrc?: string;
+  emblemAlt?: string;
 }
 
 export function PageHero({
@@ -13,12 +15,29 @@ export function PageHero({
   headingLines,
   lead,
   variant = "default",
+  emblemSrc,
+  emblemAlt,
 }: PageHeroProps) {
   return (
     <section
       className={`page-hero${variant === "red" ? " page-hero--red" : ""}`}
     >
       <div className="container">
+        {emblemSrc && (
+          <div
+            className="page-hero-emblem"
+            data-reveal="scale"
+            style={{ "--d": "60ms" } as CSSProperties}
+          >
+            <img
+              src={emblemSrc}
+              alt={emblemAlt || ""}
+              width={72}
+              height={72}
+              decoding="async"
+            />
+          </div>
+        )}
         <span
           className="eyebrow"
           data-reveal="fade"

@@ -26,6 +26,16 @@ export function JoinCtaBand({
     >
       <div className="container">
         <div className="cta-band" data-reveal="scale">
+          <img
+            className="cta-band-bg"
+            src="/images/cta-fellowship.webp"
+            alt=""
+            aria-hidden="true"
+            width={1280}
+            height={720}
+            loading="lazy"
+            decoding="async"
+          />
           <div>
             <span className="eyebrow">{eyebrow}</span>
             <h2 className="h2">{heading}</h2>

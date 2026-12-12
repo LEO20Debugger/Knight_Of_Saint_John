@@ -28,7 +28,7 @@ export function PatronSaintSection({
         <div className="patron-layout">
           <figure className="patron-media" data-reveal="scale">
             <img
-              src="/images/st-john-the-baptist.jpg"
+              src="/images/st-john-the-baptist.webp"
               alt="Statue of St. John the Baptist holding a reed cross with a lamb at his feet"
               width={187}
               height={418}

@@ -20,6 +20,8 @@ export function UnitProfileTemplate({ unit }: { unit: UnitProfile }) {
         ]}
         lead={unit.heroLead}
         variant={unit.heroRed ? "red" : "default"}
+        emblemSrc={unit.emblemSrc}
+        emblemAlt={unit.emblemAlt}
       />
 
       <section className="section">

@@ -66,18 +66,17 @@ export default function HomePage() {
           <figure style={{ margin: 0 }}>
             <div className="media reveal-mask">
               <img
-                src="/images/welcome-mass.jpg"
+                src="/images/welcome-mass.webp"
                 alt="Catholic worshippers gathered in prayer during Holy Mass in a sunlit sanctuary"
-                width={864}
-                height={1152}
+                width={720}
+                height={960}
                 loading="lazy"
                 decoding="async"
-                style={{ objectPosition: "center 35%" }}
+                style={{ objectPosition: "center 56%" }}
               />
             </div>
             <figcaption className="media-caption">
-              <span className="unit-badge unit-badge--joint">Joint</span> Holy
-              Mass &amp; Catholic fellowship
+              Holy Mass &amp; Catholic fellowship
             </figcaption>
           </figure>
         </div>
@@ -135,6 +134,16 @@ export default function HomePage() {
               <span className="unit-number" aria-hidden="true">
                 1016
               </span>
+              <span className="unit-emblem">
+                <img
+                  src="/images/logo.webp"
+                  alt="Knights of St. John International emblem"
+                  width={56}
+                  height={56}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
               <span className="eyebrow">Magodo, Lagos</span>
               <h3 className="h2">Commandery 1016</h3>
               <p>
@@ -157,6 +166,16 @@ export default function HomePage() {
             >
               <span className="unit-number" aria-hidden="true">
                 881
+              </span>
+              <span className="unit-emblem">
+                <img
+                  src="/images/laux-logo.webp"
+                  alt="Laux 881 Ladies' Auxiliary emblem"
+                  width={56}
+                  height={56}
+                  loading="lazy"
+                  decoding="async"
+                />
               </span>
               <span className="eyebrow">Knights of St. John International</span>
               <h3 className="h2">Laux 881</h3>
@@ -254,8 +273,8 @@ export default function HomePage() {
                     <img
                       src={item.imageSrc}
                       alt={item.imageAlt}
-                      width={1200}
-                      height={800}
+                      width={800}
+                      height={533}
                       loading="lazy"
                       decoding="async"
                     />

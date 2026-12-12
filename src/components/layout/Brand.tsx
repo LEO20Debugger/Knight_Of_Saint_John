@@ -14,10 +14,11 @@ export function Brand({ onClick }: BrandProps) {
     >
       <span className="brand-mark" aria-hidden="true">
         <img
-          src="/images/logo.png"
+          src="/images/logo.webp"
           alt=""
           width={52}
           height={52}
+          fetchPriority="high"
           decoding="async"
         />
       </span>

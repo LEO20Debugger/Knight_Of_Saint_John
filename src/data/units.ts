@@ -5,6 +5,8 @@ export interface UnitProfile {
   eyebrow: string;
   titlePrefix: string;
   titleEmphasis: string;
+  emblemSrc: string;
+  emblemAlt: string;
   heroRed?: boolean;
   heroLead: string;
   whoWeAreHeading: string;
@@ -35,6 +37,8 @@ export const UNIT_PROFILES: Record<UnitKey, UnitProfile> = {
     eyebrow: "Commandery 1016",
     titlePrefix: "Commandery",
     titleEmphasis: "1016",
+    emblemSrc: "/images/logo.webp",
+    emblemAlt: "Knights of St. John International emblem",
     heroRed: true,
     heroLead:
       "Knights of St. John International, Commandery 1016 — based in Magodo, Lagos, Nigeria.",
@@ -78,6 +82,8 @@ export const UNIT_PROFILES: Record<UnitKey, UnitProfile> = {
     eyebrow: "Laux 881",
     titlePrefix: "Laux",
     titleEmphasis: "881",
+    emblemSrc: "/images/laux-logo.webp",
+    emblemAlt: "Ladies' Auxiliary Knights of St. John International (Laux 881) emblem",
     heroRed: false,
     heroLead:
       "A distinct unit working alongside Commandery 1016 within the wider Knights of St. John International community.",

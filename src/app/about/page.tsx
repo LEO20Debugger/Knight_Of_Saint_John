@@ -37,6 +37,16 @@ export default function AboutPage() {
               <span className="unit-number" aria-hidden="true">
                 1016
               </span>
+              <span className="unit-emblem">
+                <img
+                  src="/images/logo.webp"
+                  alt="Knights of St. John International emblem"
+                  width={56}
+                  height={56}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
               <span className="eyebrow">Magodo, Lagos, Nigeria</span>
               <h2 className="h2">Commandery 1016</h2>
               <p>
@@ -59,6 +69,16 @@ export default function AboutPage() {
             >
               <span className="unit-number" aria-hidden="true">
                 881
+              </span>
+              <span className="unit-emblem">
+                <img
+                  src="/images/laux-logo.webp"
+                  alt="Laux 881 Ladies' Auxiliary emblem"
+                  width={56}
+                  height={56}
+                  loading="lazy"
+                  decoding="async"
+                />
               </span>
               <span className="eyebrow">Knights of St. John International</span>
               <h2 className="h2">Laux 881</h2>
