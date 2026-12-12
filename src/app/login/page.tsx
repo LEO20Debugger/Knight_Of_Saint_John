@@ -26,6 +26,8 @@ export default function LoginPage() {
           [{ text: "Member" }, { text: "sign in.", italic: true }],
         ]}
         lead="Access unit notices, circulars, schedules, and member resources for Knights of St. John International — Commandery 1016 and Laux 881."
+        bgImageSrc="/images/login-hero.webp"
+        bgImagePosition="78% 48%"
       />
 
       <section className="section">
@@ -55,8 +57,8 @@ export default function LoginPage() {
               One doorway for both units.
             </h2>
             <p className="lead" style={{ marginTop: 22 }} data-reveal="">
-              Select your unit and sign in with your registered email address or
-              membership ID. Accounts are issued and managed by authorized
+              Select your unit and sign in with your registered email address
+              and password. Accounts are issued and managed by authorized
               officers of Commandery 1016 and Laux 881.
             </p>
             <p

@@ -3,20 +3,21 @@
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ArrowIcon, EyeIcon, LockIcon } from "@/components/ui/Icons";
+import { ArrowIcon, EyeIcon, GoogleIcon, LockIcon } from "@/components/ui/Icons";
 
 type MemberUnit = "1016" | "881";
+type NoticeMode = null | "credentials" | "google";
 
 export function MemberLoginForm() {
   const searchParams = useSearchParams();
 
   const [unit, setUnit] = useState<MemberUnit>("1016");
-  const [identifier, setIdentifier] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [remember, setRemember] = useState(false);
   const [errors, setErrors] = useState<Record<string, boolean>>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [notice, setNotice] = useState<NoticeMode>(null);
 
   useEffect(() => {
     const pre = searchParams.get("unit");
@@ -27,14 +28,15 @@ export function MemberLoginForm() {
 
   const clearError = (key: string) => {
     setErrors((prev) => (prev[key] ? { ...prev, [key]: false } : prev));
-    if (submitted) setSubmitted(false);
+    if (notice) setNotice(null);
   };
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const nextErrors: Record<string, boolean> = {
-      identifier: identifier.trim() === "",
+      email: !emailRegex.test(email.trim()),
       password: password.trim().length < 6,
     };
 
@@ -42,7 +44,13 @@ export function MemberLoginForm() {
     if (Object.values(nextErrors).some(Boolean)) return;
 
     // UI prototype ready to connect to an authentication endpoint before launch.
-    setSubmitted(true);
+    setNotice("credentials");
+  };
+
+  const handleGoogleSignIn = () => {
+    setErrors({});
+    // UI prototype ready to connect to Google OAuth (e.g. NextAuth / Auth.js) before launch.
+    setNotice("google");
   };
 
   const unitLabel = unit === "1016" ? "Commandery 1016" : "Laux 881";
@@ -63,7 +71,7 @@ export function MemberLoginForm() {
                   checked={unit === "1016"}
                   onChange={() => {
                     setUnit("1016");
-                    setSubmitted(false);
+                    setNotice(null);
                   }}
                 />
                 <label htmlFor="login-1016">
@@ -91,7 +99,7 @@ export function MemberLoginForm() {
                   checked={unit === "881"}
                   onChange={() => {
                     setUnit("881");
-                    setSubmitted(false);
+                    setNotice(null);
                   }}
                 />
                 <label htmlFor="login-881">
@@ -113,24 +121,24 @@ export function MemberLoginForm() {
           </fieldset>
         </div>
 
-        <div className={`field full${errors.identifier ? " has-error" : ""}`}>
-          <label htmlFor="login-id">
-            Email address or Membership ID <span className="req">*</span>
+        <div className={`field full${errors.email ? " has-error" : ""}`}>
+          <label htmlFor="login-email">
+            Email address <span className="req">*</span>
           </label>
           <input
-            id="login-id"
-            name="identifier"
-            type="text"
-            autoComplete="username"
-            placeholder="name@example.com or Member ID"
-            value={identifier}
+            id="login-email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            placeholder="name@example.com"
+            value={email}
             onChange={(e) => {
-              setIdentifier(e.target.value);
-              clearError("identifier");
+              setEmail(e.target.value);
+              clearError("email");
             }}
             required
           />
-          <p className="error">Please enter your email address or membership ID.</p>
+          <p className="error">Please enter a valid email address.</p>
         </div>
 
         <div className={`field full${errors.password ? " has-error" : ""}`}>
@@ -181,18 +189,22 @@ export function MemberLoginForm() {
           </div>
         </div>
 
-        {submitted && (
+        {notice && (
           <div className="field full">
             <div className="login-notice" role="status">
               <span className="login-notice-icon" aria-hidden="true">
                 <LockIcon />
               </span>
               <div>
-                <strong>{unitLabel} portal sign-in is not yet active.</strong>
+                <strong>
+                  {notice === "google"
+                    ? `Google sign-in for ${unitLabel} is not yet active.`
+                    : `${unitLabel} portal sign-in is not yet active.`}
+                </strong>
                 <p>
-                  No credentials were sent. Authorized member accounts will be
-                  enabled once portal authentication is configured by your unit
-                  administrators.
+                  {notice === "google"
+                    ? "No account data was accessed. Google OAuth will be enabled once configured by your unit administrators."
+                    : "No credentials were sent. Authorized member accounts will be enabled once portal authentication is configured by your unit administrators."}
                 </p>
               </div>
             </div>
@@ -205,6 +217,19 @@ export function MemberLoginForm() {
           </button>
         </div>
       </div>
+
+      <div className="login-divider" aria-hidden="true">
+        <span>or</span>
+      </div>
+
+      <button
+        className="btn-oauth"
+        type="button"
+        onClick={handleGoogleSignIn}
+      >
+        <GoogleIcon />
+        <span>Continue with Google</span>
+      </button>
 
       <div className="login-foot">
         <span className="muted">Not yet a member?</span>{" "}
