@@ -2,18 +2,14 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/sections/PageHero";
 import { FilterableGallery } from "@/components/sections/FilterableGallery";
 import { PendingNote } from "@/components/ui/PendingNote";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Gallery | Commandery 1016 & Laux 881",
   description:
     "Photographs from approved public events and activities of Commandery 1016 and Laux 881.",
-  openGraph: {
-    title: "Gallery | Commandery 1016 & Laux 881",
-    description:
-      "Photographs from approved public events and activities of Commandery 1016 and Laux 881.",
-    type: "website",
-  },
-};
+  path: "/gallery",
+});
 
 export default function GalleryPage() {
   return (

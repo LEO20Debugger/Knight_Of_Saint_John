@@ -1,18 +1,14 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/sections/PageHero";
 import { PendingNote } from "@/components/ui/PendingNote";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Privacy Notice | Commandery 1016 & Laux 881",
   description:
     "How the joint website of Commandery 1016 and Laux 881 collects, uses and protects personal information.",
-  openGraph: {
-    title: "Privacy Notice | Commandery 1016 & Laux 881",
-    description:
-      "How the joint website of Commandery 1016 and Laux 881 collects, uses and protects personal information.",
-    type: "website",
-  },
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

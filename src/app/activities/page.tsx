@@ -2,18 +2,14 @@ import type { Metadata } from "next";
 import { ACTIVITY_PILLARS } from "@/data/content";
 import { PageHero } from "@/components/sections/PageHero";
 import { FilterableActivities } from "@/components/sections/FilterableActivities";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Faith, Charity and Service | Commandery 1016 & Laux 881",
   description:
     "Spiritual growth, charity and outreach, ceremonial service, fellowship and family initiatives by Commandery 1016 and Laux 881.",
-  openGraph: {
-    title: "Faith, Charity and Service | Commandery 1016 & Laux 881",
-    description:
-      "Spiritual growth, charity and outreach, ceremonial service, fellowship and family initiatives by Commandery 1016 and Laux 881.",
-    type: "website",
-  },
-};
+  path: "/activities",
+});
 
 export default function ActivitiesPage() {
   return (

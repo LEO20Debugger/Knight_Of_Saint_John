@@ -3,18 +3,14 @@ import { MISSION_VALUES } from "@/data/content";
 import { PageHero } from "@/components/sections/PageHero";
 import { JoinCtaBand } from "@/components/sections/JoinCtaBand";
 import { PendingNote } from "@/components/ui/PendingNote";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Mission & Values | Commandery 1016 & Laux 881",
   description:
     "The shared values of Commandery 1016 and Laux 881: faith, charity, unity, discipline, service and integrity.",
-  openGraph: {
-    title: "Mission & Values | Commandery 1016 & Laux 881",
-    description:
-      "The shared values of Commandery 1016 and Laux 881: faith, charity, unity, discipline, service and integrity.",
-    type: "website",
-  },
-};
+  path: "/mission-values",
+});
 
 export default function MissionValuesPage() {
   return (

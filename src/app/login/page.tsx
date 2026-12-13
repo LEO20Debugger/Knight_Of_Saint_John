@@ -4,18 +4,14 @@ import Link from "next/link";
 import { PageHero } from "@/components/sections/PageHero";
 import { MemberLoginForm } from "@/components/forms/MemberLoginForm";
 import { ArrowIcon } from "@/components/ui/Icons";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Member Login | Commandery 1016 & Laux 881",
   description:
     "Sign in to the members area for Knights of St. John International, Commandery 1016 and Laux 881.",
-  openGraph: {
-    title: "Member Login | Commandery 1016 & Laux 881",
-    description:
-      "Sign in to the members area for Knights of St. John International, Commandery 1016 and Laux 881.",
-    type: "website",
-  },
-};
+  path: "/login",
+});
 
 export default function LoginPage() {
   return (

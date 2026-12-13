@@ -2,18 +2,14 @@ import type { Metadata } from "next";
 import { CONTACT_CARDS } from "@/data/content";
 import { PageHero } from "@/components/sections/PageHero";
 import { ContactForm } from "@/components/forms/ContactForm";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Contact Commandery 1016 or Laux 881 | Joint Website",
   description:
     "Contact Commandery 1016 or Laux 881 directly, or send a general enquiry to the joint website team.",
-  openGraph: {
-    title: "Contact Commandery 1016 or Laux 881 | Joint Website",
-    description:
-      "Contact Commandery 1016 or Laux 881 directly, or send a general enquiry to the joint website team.",
-    type: "website",
-  },
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

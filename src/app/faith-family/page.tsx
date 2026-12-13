@@ -2,18 +2,14 @@ import type { Metadata } from "next";
 import { FAITH_FAMILY_PROGRAMMES } from "@/data/content";
 import { PageHero } from "@/components/sections/PageHero";
 import { PendingNote } from "@/components/ui/PendingNote";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Faith & Family | Commandery 1016 & Laux 881",
   description:
     "Family-focused initiatives, faith formation, charitable programmes and community activities from Commandery 1016 and Laux 881.",
-  openGraph: {
-    title: "Faith & Family | Commandery 1016 & Laux 881",
-    description:
-      "Family-focused initiatives, faith formation, charitable programmes and community activities from Commandery 1016 and Laux 881.",
-    type: "website",
-  },
-};
+  path: "/faith-family",
+});
 
 export default function FaithFamilyPage() {
   return (

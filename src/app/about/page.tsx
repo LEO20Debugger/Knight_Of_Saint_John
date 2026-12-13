@@ -2,18 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/sections/PageHero";
 import { ArrowIcon } from "@/components/ui/Icons";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "About Commandery 1016 & Laux 881 | Knights of St. John International",
   description:
     "Learn about Commandery 1016 and Laux 881 — two units of Knights of St. John International sharing one joint website in Magodo, Lagos.",
-  openGraph: {
-    title: "About Commandery 1016 & Laux 881 | Knights of St. John International",
-    description:
-      "Learn about Commandery 1016 and Laux 881 — two units of Knights of St. John International sharing one joint website in Magodo, Lagos.",
-    type: "website",
-  },
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

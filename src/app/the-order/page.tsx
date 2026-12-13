@@ -1,18 +1,14 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/sections/PageHero";
 import { PatronSaintSection } from "@/components/sections/PatronSaintSection";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "The Order | Knights of St. John International",
   description:
     "Knights of St. John International is a Catholic fraternal organization whose members live out their faith through charity, unity, discipline and service.",
-  openGraph: {
-    title: "The Order | Knights of St. John International",
-    description:
-      "Knights of St. John International is a Catholic fraternal organization whose members live out their faith through charity, unity, discipline and service.",
-    type: "website",
-  },
-};
+  path: "/the-order",
+});
 
 export default function TheOrderPage() {
   return (

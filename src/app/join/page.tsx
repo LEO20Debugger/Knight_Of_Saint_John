@@ -4,18 +4,14 @@ import { JOIN_FAQS, JOIN_STEPS } from "@/data/content";
 import { PageHero } from "@/components/sections/PageHero";
 import { ExpressInterestForm } from "@/components/forms/ExpressInterestForm";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Express Interest in Membership | Commandery 1016 & Laux 881",
   description:
     "Make an initial enquiry about membership of Commandery 1016 or Laux 881, Knights of St. John International.",
-  openGraph: {
-    title: "Express Interest in Membership | Commandery 1016 & Laux 881",
-    description:
-      "Make an initial enquiry about membership of Commandery 1016 or Laux 881, Knights of St. John International.",
-    type: "website",
-  },
-};
+  path: "/join",
+});
 
 export default function JoinPage() {
   return (

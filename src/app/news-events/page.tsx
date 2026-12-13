@@ -3,18 +3,14 @@ import { UPCOMING_EVENTS } from "@/data/content";
 import { PageHero } from "@/components/sections/PageHero";
 import { FilterableNews } from "@/components/sections/FilterableNews";
 import { PendingNote } from "@/components/ui/PendingNote";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "News and Events | Commandery 1016 & Laux 881",
   description:
     "Official news, upcoming events, outreach reports and formation from Commandery 1016 and Laux 881.",
-  openGraph: {
-    title: "News and Events | Commandery 1016 & Laux 881",
-    description:
-      "Official news, upcoming events, outreach reports and formation from Commandery 1016 and Laux 881.",
-    type: "website",
-  },
-};
+  path: "/news-events",
+});
 
 export default function NewsEventsPage() {
   return (
